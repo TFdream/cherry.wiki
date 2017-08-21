@@ -1,13 +1,13 @@
 
 
 ## 1.Plugin 接口
-创建一个新module(module名称为xx-api, 参考cherry-demo/cherry-demo-api), 然后分别定义两个接口，如下：
-
-1. HelloService.java
+创建一个新module(module名称为xx-api, 参考cherry-demo/cherry-demo-api), 然后分别定义两个接口，如下:
+<br>
+1.HelloService.java
 ```
 package cherry.demo.api;
 
-public interface HelloService {
+public interface HelloService extends Plugin {
 
     String echo(String msg);
 
@@ -19,7 +19,7 @@ public interface HelloService {
 ```
 package cherry.demo.api;
 
-public interface UserService {
+public interface UserService extends Plugin {
 
     User getUser(String name);
 
@@ -29,15 +29,17 @@ public interface UserService {
 }
 ```
 
+** 注意 **: HelloService 必须继承自 ```cherry.Plugin```接口
+
 ## 2.Plugin 接口功能实现
 
 创建一个新module(module名称推荐为xx-plugin, 参考cherry-demo/cherry-demo-plugin), 编写xx-api中接口的相应的实现即可。
 
-1. HelloServiceImpl.java
+1.HelloServiceImpl.java
 ```
 package cherry.demo.plugin;
 
-public class HelloServiceImpl implements HelloService, Plugin {
+public class HelloServiceImpl implements HelloService {
 
     @Override
     public String echo(String msg) {
@@ -62,13 +64,11 @@ public class HelloServiceImpl implements HelloService, Plugin {
 }
 ```
 
-** 注意**: HelloServiceImpl 必须实现 ```cherry.Plugin```接口
-
-2. UserServiceImpl.java
+2.UserServiceImpl.java
 ```
 package cherry.demo.plugin;
 
-public class UserServiceImpl implements UserService, Plugin {
+public class UserServiceImpl implements UserService {
 
     @Override
     public User getUser(String name) {
@@ -111,8 +111,8 @@ public class UserServiceImpl implements UserService, Plugin {
 
 创建一个新module(module名称推荐为xx-main, pom.xml需要添加xx-api依赖, 参考cherry-demo/cherry-demo-main), 用来加载上一步中提到的xx-plugin-version.jar。
 
-#### 1.plugins.xml
-
+<br>
+1.plugins.xml
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration debug="false">
@@ -154,9 +154,8 @@ public class UserServiceImpl implements UserService, Plugin {
 </configuration>
 ```
 
-#### 2.PluginFactory
+2.PluginFactory
 
-App.java
 ```
 package cherry.demo.main;
 
