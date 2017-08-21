@@ -9,7 +9,7 @@ package cherry.demo.api;
 
 import cherry.Plugin;
 
-public interface HelloService extends Plugin {
+public interface HelloService {
 
     String echo(String msg);
 
@@ -23,7 +23,7 @@ package cherry.demo.api;
 
 import cherry.Plugin;
 
-public interface UserService extends Plugin {
+public interface UserService {
 
     User getUser(String name);
 
@@ -33,8 +33,6 @@ public interface UserService extends Plugin {
 }
 ```
 
-注意：HelloService必须实现cherry.Plugin接口
-
 ## 2.Plugin 接口功能实现
 
 创建一个新module(module名称推荐为xx-plugin, 参考cherry-demo/cherry-demo-plugin), 编写xx-api中接口的相应的实现即可。
@@ -43,7 +41,7 @@ public interface UserService extends Plugin {
 ```
 package cherry.demo.plugin;
 
-public class HelloServiceImpl implements HelloService {
+public class HelloServiceImpl implements HelloService, Plugin {
 
     @Override
     public String echo(String msg) {
@@ -68,11 +66,13 @@ public class HelloServiceImpl implements HelloService {
 }
 ```
 
+** 注意**: HelloService 必须实现 ```cherry.Plugin```接口
+
 2. UserServiceImpl.java
 ```
 package cherry.demo.plugin;
 
-public class UserServiceImpl implements UserService {
+public class UserServiceImpl implements UserService, Plugin {
 
     @Override
     public User getUser(String name) {
