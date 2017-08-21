@@ -27,15 +27,29 @@ public class HelloServiceImpl implements HelloService {
 }
 ```
 
-将上述两个类打包到demo.jar，然后利用URLClassLoader来加载jar，如下：
+将上述两个类打包到demo.jar 并复制到/data 目录下，然后我们新建一个项目 使用URLClassLoader来加载demo.jar，如下：
 ```
-    File file = new File("/data/demo.jar");
-    URL url = file.toURI().normalize().toURL();
-    URLClassLoader loader = new URLClassLoader(new URL[] { url });
-    //load class
-    Class cls = loader.loadClass("com.mindflow.demo.HelloServiceImpl");
-    //构造类实例
-    HelloService helloService = (HelloService) cls.newInstance();
-    helloService.hello("ricky");
+import java.io.File;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.net.URLClassLoader;
+
+/**
+ *
+ * @author Ricky Fung
+ */
+public class App {
+
+    public static void main(String[] args) throws MalformedURLException, ClassNotFoundException, IllegalAccessException, InstantiationException {
+        File file = new File("/data/demo.jar");
+        URL url = file.toURI().normalize().toURL();
+        URLClassLoader loader = new URLClassLoader(new URL[] { url });
+        //load class
+        Class cls = loader.loadClass("com.mindflow.demo.HelloServiceImpl");
+        //构造类实例
+        HelloService helloService = (HelloService) cls.newInstance();
+        helloService.hello("ricky");
+    }
+}
 ```
 
