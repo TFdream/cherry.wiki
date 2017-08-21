@@ -7,8 +7,6 @@
 ```
 package cherry.demo.api;
 
-import cherry.Plugin;
-
 public interface HelloService {
 
     String echo(String msg);
@@ -20,8 +18,6 @@ public interface HelloService {
 2.UserService.java
 ```
 package cherry.demo.api;
-
-import cherry.Plugin;
 
 public interface UserService {
 
@@ -66,7 +62,7 @@ public class HelloServiceImpl implements HelloService, Plugin {
 }
 ```
 
-** 注意**: HelloService 必须实现 ```cherry.Plugin```接口
+** 注意**: HelloServiceImpl 必须实现 ```cherry.Plugin```接口
 
 2. UserServiceImpl.java
 ```
