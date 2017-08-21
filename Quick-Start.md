@@ -111,7 +111,6 @@ public class UserServiceImpl implements UserService {
 
 创建一个新module(module名称推荐为xx-main, pom.xml需要添加xx-api依赖, 参考cherry-demo/cherry-demo-main), 用来加载上一步中提到的xx-plugin-version.jar。
 
-<br>
 1. plugins.xml
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -155,7 +154,6 @@ public class UserServiceImpl implements UserService {
 ```
 
 2. PluginFactory
-
 ```
 package cherry.demo.main;
 
@@ -198,7 +196,6 @@ public class App {
         pluginFactory.close();
     }
 }
-
 ```
 
 完整示例代码: [cherry-demo](https://github.com/TiFG/cherry/tree/master/cherry-demo)
